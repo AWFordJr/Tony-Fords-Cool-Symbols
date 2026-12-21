@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!-- Tony Ford's Cool Symbols - By Anthony W. Ford, Jr. (Tony Ford) & AI Team -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tony Ford's Cool Symbols</title>
+<style>
+:root{--bg:#1e2124;--panel:#282b30;--pill:#31363b;--text:#e8e6e3;--muted:#a9b0b8;--accent:#5fb3ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.5 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding:24px}h1{margin:0;font-size:34px}.by{color:var(--muted);margin:4px 0 16px}
+h2{font-size:22px;margin:26px 0 8px}.d{color:var(--muted);font-size:15px;font-weight:400;margin-left:8px}
+input,textarea{width:100%;font-size:20px;padding:12px 16px;border-radius:12px;border:2px solid var(--pill);background:var(--panel);color:var(--text)}
+.grid{display:flex;flex-wrap:wrap;gap:8px}.s{min-width:54px;height:54px;padding:0 12px;font-size:26px;border-radius:12px;border:0;background:var(--panel);color:var(--text);cursor:pointer}
+.s:hover{background:var(--pill);outline:2px solid var(--accent)}.s.w{font-size:20px}
+.card{background:var(--panel);border-radius:14px;padding:16px;margin-top:10px}.fx{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #353a40}
+.fx span{flex:1;font-size:22px;word-break:break-all}.fx small{width:110px;color:var(--muted)}.fx button{font-size:16px;padding:8px 14px;border-radius:10px;border:0;background:var(--pill);color:var(--text);cursor:pointer}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--accent);color:#08131f;font-weight:700;padding:10px 20px;border-radius:12px;opacity:0;transition:.2s}#toast.on{opacity:1}
+footer{text-align:center;color:var(--muted);font-size:15px;padding:20px}
+</style></head><body><div class="wrap">
+<h1>Tony Ford's Cool Symbols</h1><p class="by">By Anthony W. Ford, Jr. (Tony Ford) & AI Team · click any symbol to copy · no ads, no tracking</p>
+<input id="q" placeholder="Search groups: heart, arrow, music, face..." aria-label="Search">
+<h2>Fancy Text Maker<span class="d">type below, then press Copy</span></h2>
+<div class="card"><textarea id="ft" rows="1" aria-label="Your text">Tony Ford</textarea><div id="fxs"></div></div>
+<div id="recentBox" hidden><h2>Recently copied</h2><div class="grid" id="recent"></div></div>
+<div id="groups"></div></div>
+<footer>By Anthony W. Ford, Jr. (Tony Ford) & AI Team<br>Free personal project. No ads, no sales, no donations, no money made of any kind.</footer>
+<div id="toast">Copied!</div>
+<script>
+var DATA=[["Hearts", "Love and likes", ["♥", "♡", "❤", "❥", "❣", "❦", "❧", "ღ", "💕", "💖", "💗", "💘", "💙", "💚", "💛", "💜", "🖤", "🤍", "🤎", "🧡"]], ["Stars & Sparkles", "Shine up a name or post", ["★", "☆", "✦", "✧", "✩", "✪", "✫", "✬", "✭", "✮", "✯", "✰", "⁂", "⋆", "✨", "🌟", "⭐", "✵", "✶", "✷", "✸", "✹", "✺", "❂", "✴"]], ["Arrows", "Point the way", ["←", "↑", "→", "↓", "↔", "↕", "↖", "↗", "↘", "↙", "⇐", "⇑", "⇒", "⇓", "⇔", "⇕", "➜", "➔", "➙", "➛", "➝", "➞", "➟", "➠", "➡", "⬅", "⬆", "⬇", "↩", "↪", "⤴", "⤵", "⟵", "⟶", "⟷", "▶", "◀", "▲", "▼", "►"]], ["Checks & Crosses", "Lists, yes and no", ["✓", "✔", "✅", "☑", "☐", "☒", "✗", "✘", "✕", "✖", "❌", "❎", "⊠", "⊗"]], ["Bullets & Dots", "Make neat lists", ["•", "◦", "‣", "⁃", "∙", "·", "●", "○", "◉", "◎", "◆", "◇", "■", "□", "▪", "▫", "▸", "▹", "❖", "⦿", "⁍"]], ["Lines & Dividers", "Split up a post", ["━━━━━━━━━━", "──────────", "══════════", "┄┄┄┄┄┄┄┄┄┄", "•·•·•·•·•·•", "✦ ✦ ✦", "─── ⋆⋅☆⋅⋆ ───", "꧁ ꧂", "｡･:*:･ﾟ★,｡･:*:･ﾟ☆", "▬▬▬▬▬▬▬▬▬▬", "◈━━━━━━◈", "═══ ✿ ═══"]], ["Boxes & Frames", "Draw boxes with text", ["┌", "┐", "└", "┘", "├", "┤", "┬", "┴", "┼", "─", "│", "╔", "╗", "╚", "╝", "╠", "╣", "╦", "╩", "╬", "═", "║", "╭", "╮", "╯", "╰", "【", "】", "『", "』", "「", "」", "〖", "〗", "⟦", "⟧", "«", "»", "‹", "›"]], ["Music", "For songs and lyrics", ["♪", "♫", "♬", "♩", "♭", "♮", "♯", "🎵", "🎶", "🎤", "🎧", "🎸", "🎹", "🥁", "🎷", "🎺", "🎻"]], ["Weather & Sky", "Sun, moon, rain", ["☀", "☁", "☂", "☔", "☃", "❄", "❅", "❆", "⚡", "☼", "☾", "☽", "🌙", "🌞", "🌈", "🌧", "🌩", "🌪", "🌫", "🔥", "💧"]], ["Flowers & Nature", "Pretty touches", ["✿", "❀", "❁", "✾", "❃", "❋", "✽", "⚘", "🌸", "🌺", "🌻", "🌼", "🌷", "🍀", "🌿", "🍁", "🍂", "🌲", "🌵"]], ["Cards & Games", "Card suits, dice, chess", ["♠", "♣", "♥", "♦", "♤", "♧", "♡", "♢", "⚀", "⚁", "⚂", "⚃", "⚄", "⚅", "♔", "♕", "♖", "♗", "♘", "♙", "♚", "♛", "♜", "♝", "♞", "♟", "🎲", "🎮", "🕹"]], ["Money & Math", "Prices and numbers", ["$", "¢", "€", "£", "¥", "₩", "₹", "₽", "₿", "+", "−", "×", "÷", "±", "=", "≠", "≈", "<", ">", "≤", "≥", "∞", "√", "∑", "π", "°", "%", "‰", "½", "⅓", "¼", "¾", "¹", "²", "³"]], ["Signs & Marks", "Handy everyday marks", ["©", "®", "™", "℠", "§", "¶", "†", "‡", "№", "℃", "℉", "✉", "☎", "✆", "⌚", "⌛", "⏰", "⚠", "☢", "☣", "♻", "⚙", "⚓", "⚑", "⚐", "✈", "☕", "⌂"]], ["Hands & Faces", "Quick reactions", ["☺", "☻", "☹", "✌", "☝", "✍", "👍", "👎", "👏", "🙏", "💪", "🤝", "👋", "😀", "😂", "🤣", "😊", "😎", "🤔", "😢", "😡", "💀", "👀", "💯"]], ["Text Faces", "Old-school faces made from text", ["(◕‿◕)", "(＾▽＾)", "(•‿•)", "(ᵔᴥᵔ)", "ʕ•ᴥ•ʔ", "(ಠ_ಠ)", "(¬‿¬)", "(╯°□°)╯︵ ┻━┻", "┬─┬ノ( º _ ºノ)", "¯\\_(ツ)_/¯", "(っ˘ڡ˘ς)", "(づ｡◕‿‿◕｡)づ", "(ง •̀_•́)ง", "ヽ(•‿•)ノ", "(T_T)", "(>_<)", "(^_^)", "(-_-)", "(o_O)", "(✿◠‿◠)", "(⌐■_■)", "ᕕ( ᐛ )ᕗ", "(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧", "(｡•́︿•̀｡)"]], ["Spiritual & Peace", "Faith and peace marks", ["✝", "✞", "✟", "☦", "☧", "✡", "☪", "☮", "☯", "☸", "✙", "✚", "🕊", "🙏", "⛪", "📖"]], ["Zodiac", "Star signs", ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"]], ["Circled Numbers", "Steps and rankings", ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩", "❶", "❷", "❸", "❹", "❺", "❻", "❼", "❽", "❾", "❿", "⓪", "⓵", "⓶", "⓷", "⓸", "⓹"]]];
+function cp(t){var done=function(){var e=document.getElementById("toast");e.textContent="Copied: "+t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},1200);addRecent(t)};
+ if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,function(){old(t);done()})}else{old(t);done()}}
+function old(t){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove()}
+function btn(t){var b=document.createElement("button");b.className="s"+(t.length>2?" w":"");b.textContent=t;b.title="Copy "+t;b.addEventListener("click",function(){cp(t)});return b}
+var RK="tf_symbols_recent";function getR(){try{return JSON.parse(localStorage.getItem(RK))||[]}catch(e){return[]}}
+function addRecent(t){var r=getR().filter(function(x){return x!==t});r.unshift(t);r=r.slice(0,24);try{localStorage.setItem(RK,JSON.stringify(r))}catch(e){}showR()}
+function showR(){var r=getR(),g=document.getElementById("recent");g.textContent="";r.forEach(function(t){g.appendChild(btn(t))});document.getElementById("recentBox").hidden=!r.length}
+var G=document.getElementById("groups");DATA.forEach(function(x){var s=document.createElement("section");s.dataset.k=(x[0]+" "+x[1]).toLowerCase();var h=document.createElement("h2");h.textContent=x[0];var d=document.createElement("span");d.className="d";d.textContent=x[1];h.appendChild(d);var g=document.createElement("div");g.className="grid";x[2].forEach(function(t){g.appendChild(btn(t))});s.appendChild(h);s.appendChild(g);G.appendChild(s)});
+document.getElementById("q").addEventListener("input",function(e){var t=e.target.value.toLowerCase();[].forEach.call(G.children,function(s){s.hidden=s.dataset.k.indexOf(t)<0})});
+// Fancy text: Unicode letter styles (A-Z a-z 0-9 offsets)
+function mk(U,L,D,ex){return function(c){var o=c.codePointAt(0);if(ex&&ex[c])return ex[c];if(o>=65&&o<=90&&U)return String.fromCodePoint(U+o-65);if(o>=97&&o<=122&&L)return String.fromCodePoint(L+o-97);if(o>=48&&o<=57&&D)return String.fromCodePoint(D+o-48);return c}}
+var ST=[["Bold",mk(0x1D400,0x1D41A,0x1D7CE)],["Italic",mk(0x1D434,0x1D44E,0,{h:"ℎ"})],["Bold Italic",mk(0x1D468,0x1D482)],
+["Script",mk(0x1D4D0,0x1D4EA)],["Gothic",mk(0x1D56C,0x1D586)],["Double",mk(0x1D538,0x1D552,0x1D7D8,{C:"ℂ",H:"ℍ",N:"ℕ",P:"ℙ",Q:"ℚ",R:"ℝ",Z:"ℤ"})],
+["Sans Bold",mk(0x1D5D4,0x1D5EE,0x1D7EC)],["Typewriter",mk(0x1D670,0x1D68A,0x1D7F6)],["Bubble",mk(0x24B6,0x24D0,0,{"0":"⓪","1":"①","2":"②","3":"③","4":"④","5":"⑤","6":"⑥","7":"⑦","8":"⑧","9":"⑨"})],
+["Squares",function(c){var o=c.toUpperCase().codePointAt(0);return o>=65&&o<=90?String.fromCodePoint(0x1F130+o-65):c}],
+["Wide",function(c){var o=c.codePointAt(0);return o>=33&&o<=126?String.fromCodePoint(o+0xFEE0):(c===" "?"\u3000":c)}],
+["Strike",function(c){return c===" "?c:c+"\u0336"}]];
+var FX=document.getElementById("fxs"),FT=document.getElementById("ft");
+function fancy(){FX.textContent="";var v=FT.value;ST.forEach(function(s){var r=Array.from(v).map(s[1]).join("");var row=document.createElement("div");row.className="fx";var l=document.createElement("small");l.textContent=s[0];var sp=document.createElement("span");sp.textContent=r;var b=document.createElement("button");b.textContent="Copy";b.addEventListener("click",function(){cp(r)});row.appendChild(l);row.appendChild(sp);row.appendChild(b);FX.appendChild(row)})}
+FT.addEventListener("input",fancy);fancy();showR();
+</script></body></html>
